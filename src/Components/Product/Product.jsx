@@ -7,39 +7,57 @@ import { addProductToCart } from '../../Services/cartService';
 
 export default function Product({ product }) {
 
-
     return (
-        <div className="flex flex-col justify-between mx-auto pb-4 w-full transform overflow-hidden rounded-lg bg-white dark:bg-slate-800 shadow-md  cursor-pointer hover:shadow-lg">
-            <Link to={"/product/" + product._id}>
-                <div className='overflow-hidden'>
-                    <img className="w-full object-contain object-center duration-300 hover:scale-[103%]" src={product.imageCover} alt="Product Image" />
+        <div className="glass-card group relative flex flex-col justify-between mx-auto w-full transform overflow-hidden rounded-2xl cursor-pointer">
+            <Link to={"/product/" + product._id} className="flex-grow flex flex-col">
+                <div className='relative overflow-hidden aspect-square p-4 bg-white dark:bg-slate-800/50 flex items-center justify-center'>
+                    <img className="w-full h-full object-contain object-center transition-transform duration-500 group-hover:scale-110" src={product.imageCover} alt={product.title} />
+                    
+                    {product.priceAfterDiscount && (
+                        <div className="absolute top-3 left-3 bg-red-500/90 backdrop-blur-sm text-white text-xs font-bold px-2 py-1 rounded-md shadow-lg">
+                            {(100 - (product.priceAfterDiscount * 100 / product.price)).toFixed(0)}% OFF
+                        </div>
+                    )}
                 </div>
 
-                <div className="p-4">
-                    <h2 className="mb-2 text-lg font-medium dark:text-white text-gray-900 line-clamp-1">{product.title}</h2>
-                    <p className="mb-2 text-base dark:text-gray-300 text-gray-700 line-clamp-3">{product.description}</p>
-                    <div className="flex items-center">
-
-                        <p className="mr-2 text-lg font-semibold text-gray-900 dark:text-white">${product.priceAfterDiscount ? product.priceAfterDiscount : product.price}</p>
-
-                        {
-                            product.priceAfterDiscount && (
-                                <>
-                                    <p className="text-base font-medium text-gray-500 line-through dark:text-gray-300">{product.price}</p>
-                                    <p className="ml-auto text-base font-medium text-green-500">{(100 - (product.priceAfterDiscount * 100 / product.price)).toFixed(0)}% OFF
-                                    </p>
-                                </>
-                            )
-                        }
-
-
+                <div className="p-5 flex flex-col flex-grow justify-between gap-3">
+                    <div>
+                        <h2 className="text-lg font-semibold text-slate-800 dark:text-slate-100 line-clamp-1 transition-colors group-hover:text-brand-500">{product.title}</h2>
+                        <p className="mt-1 text-sm text-slate-500 dark:text-slate-400 line-clamp-2">{product.description}</p>
+                    </div>
+                    
+                    <div className="flex flex-col">
+                        <div className="flex items-center gap-2">
+                            <span className="text-xl font-bold text-slate-900 dark:text-white">
+                                ${product.priceAfterDiscount ? product.priceAfterDiscount : product.price}
+                            </span>
+                            {product.priceAfterDiscount && (
+                                <span className="text-sm font-medium text-slate-400 line-through">
+                                    ${product.price}
+                                </span>
+                            )}
+                        </div>
+                        <div className="flex items-center text-amber-400 text-sm mt-1">
+                            <i className="fa-solid fa-star"></i>
+                            <i className="fa-solid fa-star"></i>
+                            <i className="fa-solid fa-star"></i>
+                            <i className="fa-solid fa-star"></i>
+                            <i className="fa-regular fa-star-half-stroke"></i>
+                            <span className="text-slate-400 text-xs ml-1">(4.5)</span>
+                        </div>
                     </div>
                 </div>
             </Link>
-            <div className="m-4">
-                <Button onPress={() => addProductToCart(product._id)} color="success" className="w-full" variant="bordered" endContent={<i className="fa-solid fa-cart-shopping"></i>}>Add to cart</Button>
+            
+            <div className="px-5 pb-5 pt-2">
+                <Button 
+                    onPress={() => addProductToCart(product._id)} 
+                    className="w-full bg-brand-500 hover:bg-brand-600 text-white shadow-brand-500/30 shadow-lg font-medium transition-transform active:scale-95" 
+                    endContent={<i className="fa-solid fa-cart-shopping transition-transform group-hover:translate-x-1"></i>}
+                >
+                    Add to Cart
+                </Button>
             </div>
-
         </div>
     )
 }

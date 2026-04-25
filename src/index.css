@@ -2,10 +2,28 @@
 @tailwind components;
 @tailwind utilities;
 
-.container{
-    @apply mx-auto;
+@layer utilities {
+  .glass {
+    @apply bg-white/70 dark:bg-slate-900/70 backdrop-blur-md border border-white/20 dark:border-white/10 shadow-glass;
+  }
+  .glass-card {
+    @apply bg-white/80 dark:bg-slate-800/80 backdrop-blur-sm border border-white/20 dark:border-white/5 shadow-premium hover:shadow-xl transition-all duration-300;
+  }
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-brand-500 to-cyan-500;
+  }
 }
 
-.font-red{
-    @apply bg-red-500;
+body {
+  background-image: radial-gradient(at 0% 0%, hsla(175,100%,77%,0.15) 0px, transparent 50%),
+                    radial-gradient(at 100% 0%, hsla(196,100%,82%,0.15) 0px, transparent 50%);
+  background-attachment: fixed;
+}
+.dark body {
+  background-image: radial-gradient(at 0% 0%, hsla(175,100%,27%,0.1) 0px, transparent 50%),
+                    radial-gradient(at 100% 0%, hsla(196,100%,22%,0.1) 0px, transparent 50%);
+}
+
+.container {
+    @apply mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl;
 }

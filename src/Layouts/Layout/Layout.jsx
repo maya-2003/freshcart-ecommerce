@@ -8,17 +8,19 @@ import LoadingScreen from '../../Components/LoadingScreen/LoadingScreen'
 export default function Layout() {
   const { isLoading } = useContext(authContext)
   return (
-    <div>
+    <div className="min-h-screen flex flex-col relative z-0">
       {isLoading ?
         <LoadingScreen /> :
         <>
           <Navbar />
-          <div className='container py-10'>
+          <main className='flex-grow container py-12 animate-fade-in'>
             <Outlet />
-          </div>
+          </main>
         </>
       }
-      <Footer />
+      <div className="mt-auto">
+        <Footer />
+      </div>
     </div>
   )
 }
